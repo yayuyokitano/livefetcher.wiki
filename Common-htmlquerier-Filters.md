@@ -42,3 +42,29 @@ Take example from shimokitazawa artist fetcher:
 For now we will not worry about the first part of this up until and including the Split. After Split, we may be left with something like `『jikkatsu_c:side』〜 two-man_live 〜`
 - `.Before("』〜")` removes the ending part, leaving `『jikkatsu_c:side`.
 - `.TrimPrefix("『")` removes the leading character, leaving `jikkatsu_c:side`.
+
+### Split() and SplitRegex()
+
+Split and SplitRegex are the most basic splitters, and takes a string or regex separator that it splits by.
+
+Take example from shimokitazawa live holic fetcher:
+
+`ArtistsQuerier:      *htmlquerier.Q("//p[@class='detail'][1]").Split(" / ")`
+- First selector `//p[@class='detail'][1]` is fetched, which might yield for instance `reco / Yanh!!! / LONSTUPID / プルスタンス / SHiROPiA`.
+- Then, string is split into slice by ` / `, leaving a slice `[]string{"reco", "Yanh!!!", "LONSTUPID", "プルスタンス", "SHiROPiA"}`
+
+### SplitIgnoreWithin()
+
+SplitIgnoreWithin is the big brother of Split/SplitRegex, for when Split can't handle the job. QAll(), Split(), SplitRegex(), and SplitIgnoreWithin() should together handle basically any case.
+
+First of all, SplitIgnoreWithin uses regex, similar to SplitRegex.
+
+The difference between SplitRegex and SplitIgnoreWithin is that SplitIgnoreWithin takes two additional arguments, left and right runes, which denote left and right delimiters that splitting should not occur within.
+
+Typically, this often ends up used when the split is done on the slash character, because live houses often will put additional information in parentheses that may include slashes we do not want to split by.
+
+Take example from shinsaibashi bronze fetcher:
+
+`ArtistsQuerier:       *htmlquerier.Q("//p[@class='bandlist']").SplitIgnoreWithin(`\n|( \/ )`, '(', ')')`
+- First selector `//p[@class='bandlist']` is fetched, which might yield for instance `Day tripper / さよならポエジー / TETORA (info / note)`.
+- Then, SplitIgnoreWithin will split the artists but NOT split whats within the parentheses even though it matches, leaving a string slice `[]string{"Day tripper", "さよならポエジー", "TETORA (info / note)"}`
