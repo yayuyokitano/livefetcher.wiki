@@ -8,7 +8,7 @@ Connectors are written to be relatively basic and declarative, so even without a
 
 To create a new connector, a few actions must be taken.
 
-First, an implementation for the connector must be written (see below.)
+First, an implementation for the connector must be written (see below.) This should be added in internal/connectors/{prefecture}.go, under the correct area within the file.
 
 Second, connector implementation must be added to the Connectors map in internal/core/connectors/connectors.go with a unique ID.
 
