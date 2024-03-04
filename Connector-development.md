@@ -48,8 +48,8 @@ var ShimokitazawaMosaicFetcher = fetchers.Simple{
 		FirstLiveArtists:      []string{"エレクトリックリボン", "月刊PAM", "セカイシティ", "LUNCH KIDS", "AKUMATICA"},
 		FirstLivePrice:        "前売 ¥100 / 当日 ¥1,100(+1Drink ¥600)",
 		FirstLivePriceEnglish: "Reservation ¥100 / Door ¥1,100(+1Drink ¥600)",
-		FirstLiveOpenTime:     time.Unix(1685610000, 0),
-		FirstLiveStartTime:    time.Unix(1685610900, 0),
+		FirstLiveOpenTime:     time.Date(2023, 6, 1, 18, 0, 0, 0, util.JapanTime),
+		FirstLiveStartTime:    time.Date(2023, 6, 1, 18, 15, 0, 0, util.JapanTime),
 		FirstLiveURL:          "http://mu-seum.co.jp/schedule.html",
 	},
 }
