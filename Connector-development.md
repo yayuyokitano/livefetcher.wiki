@@ -16,7 +16,7 @@ Third, a saved html page of a schedule page for the live house must be added in 
 
 Finally, the name of the live house must be added to the two toml files in internal/i18n/locales, one for display on english language site and one for use on japanese language site.
  
-## Impementation
+## Implementation
 
 First of all, here is an example of a relatively basic connector implementation:
 
@@ -60,3 +60,14 @@ var ShimokitazawaMosaicFetcher = fetchers.Simple{
 However, the connector API is extensive enough to allow a lot of flexibility in adding filters etc.
 
 Each of the properties in the fetchers.Simple object is documented, stating what it does.
+
+In general, it works as follows:
+LiveSelector will determine what constitutes a live. Each match of this xpath is considered to be a separate live, and each querier will be run on it to attempt to fetch a live.
+
+You can then use combo of InitialURL + NextSelector to have the first URL to fetch and the selector of a next button to use to get the next month. Alternatively you can use ShortYearIterableURL which is a single format string that will start at current year+month (so in June 2024, string `url/year20%d/month%02d` will yield `url/year2024/month06` first, then it will go to `url/year2024/month07` etc. Both cases will stop iterating once no lives are returned on a page. If there is only one schedule page, with no iteration, simply specify InitialURL without NextSelector.
+
+You generally want a TimeHandler with YearQuerier, MonthQuerier, DayQuerier, as well as Open/StartTimeQuerier. There are some additional flags for cases where year/month/day may be in the wider page, and not in the live html element itself.
+
+PrefectureName, AreaName, VenueID determine the metadata of the livehouse. Ensure that VenueID is globally unique, and please do not change it without an *extremely* good reason. BaseURL determines the base URL to use for links. Ideally you want a separate TitleQuerier, ArtistsQuerier, and PriceQuerier. However, in some cases you can use DetailQuerier to substitute some of these if there is no reliable way to separate them.
+
+Finally, TestInfo is necessary, but should be fairly self-explanatory. Tests in livefetcher will both fetch current URL to check whether any live is returned (not checking content itself), and then also use the live saved to the tests folder to check content of first live against the number of lives and the first live specified in TestInfo.
