@@ -13,6 +13,8 @@ First, an implementation for the connector must be written (see below.) This sho
 Second, connector implementation must be added to the Connectors map in internal/core/connectors/connectors.go with a unique ID.
 
 Third, a saved html page of a schedule page for the live house must be added in the test folder under the correct subdirectory for the prefecture and area, with the filename being the VenueID property in the connector. This html file will be used to compare against the properties in TestInfo.
+
+Finally, the name of the live house must be added to the two toml files in internal/i18n/locales, one for display on english language site and one for use on japanese language site.
  
 ## Impementation
 
